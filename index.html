@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Fudgy Brownies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff5f2;
+      color: #3e2723;
+    }
+
+    header {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiuYtkQE0ERlTdmiahQoQ199u_r2-2if_y80R-VQjkD97RMCfMDC9HXOxfy3R3ZRsCWBjjwrQQW9cn2GnQIGyKwRk&s&ec=121630516');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    header h1 {
+      font-size: 45px;
+    }
+
+    section {
+      margin: 20px;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #6d4c41;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    .editable {
+      border: 2px dashed transparent;
+      padding: 5px;
+    }
+
+    .editable[contenteditable="true"] {
+      border: 2px dashed #a1887f;
+      background: #fff0eb;
+    }
+
+    button {
+      background: #6d4c41;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #4e342e;
+    }
+
+    .admin-panel {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .order-box {
+      background: #fbe9e7;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #efebe9;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 class="editable" id="judul">Fudgy Brownies Premium</h1>
+  <p class="editable" id="desc">Brownies super lembut, coklat pekat, lumer di mulut 🍫</p>
+</header>
+
+<section>
+  <h2>Pengertian</h2>
+  <p class="editable" id="pengertian">
+    Fudgy brownies adalah jenis brownies dengan tekstur sangat lembut, padat, dan sedikit basah di dalam.
+    Rasanya dominan coklat pekat dan lebih moist dibanding brownies biasa.
+  </p>
+  <img src="https://marketplace.canva.com/boP_M/MAG6h4boP_M/1/tl/canva-a-photo-of-a-stack-of-rich%2C-moist-brownies-placed-on-a-white-plate-MAG6h4boP_M.jpg">
+</section>
+
+<section>
+  <h2>Bahan-bahan</h2>
+  <ul class="editable" id="bahan">
+    <li>200g dark chocolate</li>
+    <li>150g mentega</li>
+    <li>150g gula</li>
+    <li>2 butir telur</li>
+    <li>100g tepung terigu</li>
+    <li>30g coklat bubuk</li>
+  </ul>
+  <img src="https://images.unsplash.com/photo-1589307000051-63b7c8c6d1b3">
+</section>
+
+<section>
+  <h2>Alat</h2>
+  <ul class="editable" id="alat">
+    <li>Loyang</li>
+    <li>Mixer / whisk</li>
+    <li>Mangkuk</li>
+    <li>Oven</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Cara Membuat</h2>
+  <ol class="editable" id="cara">
+    <li>Lelehkan coklat dan mentega.</li>
+    <li>Campur gula dan telur.</li>
+    <li>Masukkan coklat leleh.</li>
+    <li>Tambahkan tepung dan coklat bubuk.</li>
+    <li>Tuang ke loyang.</li>
+    <li>Panggang 25-30 menit.</li>
+  </ol>
+  <img src="https://images.unsplash.com/photo-1604908176997-431e3d4b52c7">
+</section>
+
+<section class="order-box">
+  <h2>Cara Order</h2>
+  <p class="editable" id="order">
+    1. Hubungi WhatsApp admin<br>
+    2. Pilih jumlah pesanan<br>
+    3. Lakukan pembayaran<br>
+    4. Pesanan dikirim / diambil
+  </p>
+
+  <p class="editable" id="wa">
+    WhatsApp Admin: 6281385601913
+  </p>
+
+  <button onclick="orderWA()">Order Sekarang</button>
+</section>
+
+<div class="admin-panel">
+  <button onclick="toggleEdit()">Mode Admin</button>
+  <button onclick="saveData()">Simpan</button>
+</div>
+
+<footer>
+  <p>© 2026 Fudgy Brownies</p>
+</footer>
+
+<script>
+  let edit = false;
+
+  function toggleEdit() {
+    edit = !edit;
+    document.querySelectorAll('.editable').forEach(el => {
+      el.contentEditable = edit;
+    });
+    alert(edit ? "Mode edit aktif" : "Mode edit mati");
+  }
+
+  function saveData() {
+    const data = {
+      judul: document.getElementById("judul").innerHTML,
+      desc: document.getElementById("desc").innerHTML,
+      pengertian: document.getElementById("pengertian").innerHTML,
+      bahan: document.getElementById("bahan").innerHTML,
+      alat: document.getElementById("alat").innerHTML,
+      cara: document.getElementById("cara").innerHTML,
+      order: document.getElementById("order").innerHTML,
+      wa: document.getElementById("wa").innerHTML
+    };
+
+    localStorage.setItem("browniesWeb", JSON.stringify(data));
+    alert("Data tersimpan!");
+  }
+
+  function loadData() {
+    const data = JSON.parse(localStorage.getItem("browniesWeb"));
+    if (data) {
+      document.getElementById("judul").innerHTML = data.judul;
+      document.getElementById("desc").innerHTML = data.desc;
+      document.getElementById("pengertian").innerHTML = data.pengertian;
+      document.getElementById("bahan").innerHTML = data.bahan;
+      document.getElementById("alat").innerHTML = data.alat;
+      document.getElementById("cara").innerHTML = data.cara;
+      document.getElementById("order").innerHTML = data.order;
+      document.getElementById("wa").innerHTML = data.wa;
+    }
+  }
+
+  function orderWA() {
+    let nomor = document.getElementById("wa").innerText.replace(/\D/g,'');
+    let pesan = "Halo, saya ingin order Fudgy Brownies";
+    window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`);
+  }
+
+  loadData();
+</script>
+
+</body>
+</html>
